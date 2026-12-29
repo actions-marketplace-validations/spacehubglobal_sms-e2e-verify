@@ -1,0 +1,45 @@
+name: sms-e2e-verify
+description: Testa verificação por SMS (OTP) de ponta a ponta. Projeto independente que usa numerovirtual.net
+author: colaboradores do sms-e2e-verify
+branding:
+  icon: message-square
+  color: blue
+inputs:
+  command:
+    description: "request, wait, cancel ou balance"
+    required: true
+  api-key:
+    description: Chave de API do Número Virtual (guarde como secret)
+    required: true
+  service-id:
+    description: ID do serviço, obtido em GET /api/v1/services (request)
+  country:
+    description: Código do país (request)
+    default: br
+  provider-id:
+    description: Provedor específico (request)
+  max-price:
+    description: Preço máximo aceito em BRL (request)
+    required: false
+  order-id:
+    description: ID do pedido (wait, cancel)
+  timeout-seconds:
+    description: Tempo máximo de espera pelo SMS, em segundos
+    default: "180"
+  poll-interval:
+    description: Segundos entre consultas de status (mínimo 5)
+    default: "5"
+outputs:
+  order-id:
+    description: ID do pedido
+  phone:
+    description: Número de telefone obtido
+  code:
+    description: Código de verificação recebido
+  balance:
+    description: Saldo da conta
+runs:
+  using: node24
+  main: src/main.js
+  post: src/post.js
+  post-if: always()
