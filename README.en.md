@@ -12,7 +12,7 @@ Add `NUMERO_VIRTUAL_API_KEY` as a repository secret. Find your service ID with `
 
 ```yaml
 - id: number
-  uses: YOUR_USER/sms-e2e-verify@v1
+  uses: spacehubglobal/sms-e2e-verify@v1
   with:
     command: request
     api-key: ${{ secrets.NUMERO_VIRTUAL_API_KEY }}
@@ -25,7 +25,7 @@ Add `NUMERO_VIRTUAL_API_KEY` as a repository secret. Find your service ID with `
     PHONE: ${{ steps.number.outputs.phone }}
 
 - id: sms
-  uses: YOUR_USER/sms-e2e-verify@v1
+  uses: spacehubglobal/sms-e2e-verify@v1
   with:
     command: wait
     api-key: ${{ secrets.NUMERO_VIRTUAL_API_KEY }}
